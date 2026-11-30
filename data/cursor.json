@@ -1,9 +1,9 @@
 {
-  "default": "Saved",
+  "default": "Default",
   "presets": {
     "Saved": {
-      "size": 12,
-      "head": 12,
+      "size": 6,
+      "head": 6,
       "life": 320,
       "cell": 2,
       "trail": false
@@ -21,6 +21,13 @@
       "life": 540,
       "cell": 2,
       "trail": true
+    },
+    "Default": {
+      "size": 6,
+      "head": 6,
+      "life": 320,
+      "cell": 2,
+      "trail": false
     }
   },
   "pages": {}

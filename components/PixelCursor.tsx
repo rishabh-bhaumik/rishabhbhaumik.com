@@ -9,8 +9,7 @@ import DitherTrail from "./DitherTrail";
 /*
  * The site's pointer on wide screens with a mouse (1024px and up, hover + fine pointer):
  * the system cursor is hidden and a 6px square pixel in the ink colour stands in for it
- * (white in dark, ink in light), with a 1px ring in the page colour so it still shows over a
- * surface of its own colour, such as a white panel in dark mode. Narrower screens and touch
+ * (white in dark, ink in light). Narrower screens and touch
  * keep the system cursor; so does the page until this has mounted, and so do high-contrast
  * mode (forced colours), where the square could vanish, and the OS's increased contrast. A
  * pen hovering on a desktop moves the square too (the system cursor is hidden for it as
@@ -103,7 +102,7 @@ export default function PixelCursor() {
       <div
         ref={dot}
         aria-hidden
-        className="pointer-events-none fixed left-0 top-0 z-[9999] bg-ink opacity-0 ring-1 ring-bg"
+        className="pointer-events-none fixed left-0 top-0 z-[9999] bg-ink opacity-0"
         style={{ width: config.size, height: config.size }}
       />
     </>

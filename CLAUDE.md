@@ -168,8 +168,7 @@ and two password-gated case studies (Bima Saathi, BimaKavach Identity).
   clears it after 6s if the app never takes over; no intro under reduced motion.
 - Cursor (`components/PixelCursor.tsx`, in the root layout): from 1024px (lg) up with a mouse, the system
   cursor is hidden (`data-pixel-cursor` on <html>, the rule inlined in the component; text fields keep
-  their caret) and a 6px square pixel (`bg-ink`, a 1px `ring-bg` so it shows on surfaces of its own
-  colour) stands in for it; a hovering pen moves it too. Narrower screens, touch, forced colours and
+  their caret) and a 6px square pixel (`bg-ink`) stands in for it; a hovering pen moves it too. Narrower screens, touch, forced colours and
   `prefers-contrast: more` keep the system cursor; the square hides over iframes and outside the window.
   A mouse leaves a mono trail (`components/DitherTrail.tsx`, after ashlendesign.vercel.app's): square stamps on a 2px
   grid tapering from the square's 6px over 320ms, faded by a 4×4 Bayer dither in the ink colour; a 2D canvas that
