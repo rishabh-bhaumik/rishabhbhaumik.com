@@ -6,7 +6,7 @@ import { BIMA_NETRA_2 } from "@/data/bima-netra-2";
 // Kept out of search results while its media frames and takeaways are placeholders;
 // drop `robots` once the page is final.
 export const metadata: Metadata = {
-  title: "BimaNetra",
+  title: "Designing an AI Agent for Business Insurance Quotes",
   description: BIMA_NETRA_2.intro,
   robots: { index: false, follow: false },
 };

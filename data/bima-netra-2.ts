@@ -57,7 +57,8 @@ export const BIMA_NETRA_2: NetraCopy = {
 
   brief: {
     ...BIMA_NETRA.brief,
-    media: { ...BIMA_NETRA.brief.media, caption: "Five papers that shaped Netra" },
+    // The research carousel is hidden for now (hidden: false brings it back).
+    media: { ...BIMA_NETRA.brief.media, caption: "Five papers that shaped Netra", hidden: true },
     heading: "Why customers left",
     intro:
       "In the old flow, 20% of customers left at the proposal form and 35% left at the quote page. In reviews, the most common reason at the form was “this form is long and complicated”, and at the quote page it was “i dont know what to pick”.",

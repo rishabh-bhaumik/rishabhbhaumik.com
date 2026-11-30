@@ -114,10 +114,10 @@ export interface Project {
 export const PROJECTS: Project[] = [
   {
     slug: "bima-netra",
-    title: "BimaNetra",
-    tag: "live 2026",
+    title: "Designing an AI Agent for Business Insurance Quotes",
+    tag: "in staging 2026",
     description:
-      "India's first agentic infrastructure solution for a 200 year old problem: how BimaKavach prices risk, underwrites smartly and surfaces gaps in a business.",
+      "A founder types their company’s name. Netra, our AI agent, looks the business up and fills in the quote form for them to check.",
     href: "/netra",
   },
   {
@@ -248,10 +248,10 @@ export type SelectedWork = {
 export const SELECTED_WORK: SelectedWork[] = [
   {
     slug: "bima-netra",
-    heading: ["BimaNetra: India’s first agentic infrastructure solution", "for a 200 year old problem"],
-    body: "Netra WIP Body Copy. Feature 1 with Impact.",
-    year: "2025",
-    kind: "consumer",
+    heading: ["Designing an AI Agent", "for Business Insurance Quotes"],
+    body: "A founder types their company’s name. Netra, our AI agent, looks the business up and fills in the quote form for them to check.",
+    year: "2026",
+    kind: "ai saas",
     href: "/netra",
     bot: true,
   },

@@ -97,7 +97,7 @@ export default function NetraContent({ copy: P = BIMA_NETRA }: { copy?: NetraCop
 
       {/* Project brief */}
       <div className="flex flex-col pt-20">
-        <Frame media={P.brief.media} />
+        {!P.brief.media.hidden && <Frame media={P.brief.media} />}
         <section
           aria-labelledby="brief"
           className="flex flex-col px-4 pb-6 pt-[88px] sm:px-6"

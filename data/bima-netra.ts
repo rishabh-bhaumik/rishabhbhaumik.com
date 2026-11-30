@@ -8,7 +8,11 @@ import type { Media } from "@/components/project/GrowMedia";
 import type { RichText } from "@/components/project/parts";
 
 /** A frame that may hold one of the page's live scenes instead of a file. */
-export type NetraMedia = Media & { readonly scene?: "quote" | "whiteboard" | "routes" | "research" | "mobile" };
+export type NetraMedia = Media & {
+  readonly scene?: "quote" | "whiteboard" | "routes" | "research" | "mobile";
+  /** Left out of the page (kept in the data to bring back). */
+  readonly hidden?: boolean;
+};
 
 /** The page's copy with its literal strings loosened to `string`, so the rewrite (data/bima-netra-2.ts, at /netra) can share the shape. */
 type Widen<T> = T extends string
@@ -21,7 +25,7 @@ type Widen<T> = T extends string
         ? { readonly [K in keyof T]: Widen<T[K]> }
         : // A media frame: any of Media's fields (a caption, say), whichever this page set.
           T extends { readonly label: string }
-          ? Media & { readonly scene?: string }
+          ? Media & { readonly scene?: string; readonly hidden?: boolean }
           : T extends object
             ? { readonly [K in keyof T]: Widen<T[K]> }
             : T;
