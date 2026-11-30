@@ -1,12 +1,12 @@
 {
-  "default": "Big, Short & Slow",
+  "default": "Saved",
   "presets": {
     "Saved": {
       "size": 12,
       "head": 12,
       "life": 320,
       "cell": 2,
-      "trail": true
+      "trail": false
     },
     "Reference (Ashlen)": {
       "size": 16,
