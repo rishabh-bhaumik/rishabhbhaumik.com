@@ -47,7 +47,7 @@ and two password-gated case studies (Bima Saathi, BimaKavach Identity).
   text, 162px down, so the hero is 560px as in Figma; narrower, text and strip stack), the label marquee
   (`TagMarquee`; the whole opening, greeting to marquee, stays pinned under the nav while the rest scrolls up over it: `<Sheet hero>` →
   `SheetPin`, measured, pinned lower when taller than the screen; Work and Play pin theirs the same way, and so do the projects (BimaNetra, Bima Saathi, Peetal: `SheetPin`
-  round `ProjectHero` + marquee inside their article, the rest in a `relative z-10 bg-bg` layer)), Selected Work (`SelectedWork`, Figma 8785:37079; BimaNetra's card holds a live NetraBot, `NetraCardBot` (`bot: true` in `SELECTED_WORK`, client-only): pops in as the card scrolls into view, drifts toward the pointer over the card with its eyes on it, and after 3.5s of no movement runs through held moods with the odd reaction, then sleeps until the next move; Overview links to each project,
+  round `ProjectHero` + marquee inside their article, the rest in a `relative z-10 bg-bg` layer)), Selected Work (`SelectedWork`, Figma 8785:37079; BimaNetra's card holds a live NetraBot, `NetraCardBot` (`bot: true` in `SELECTED_WORK`, client-only): pops in as the card scrolls into view, drifts toward the pointer over the card with its eyes on it, and after 3.5s of no movement runs through held moods with the odd reaction, then sleeps until the next move; Overview opens a media carousel of the project where it has one (`OVERVIEWS` in `SelectedWork`, loaded on the press: BimaNetra's is `NetraOverview`, every frame on /netra live, with its caption; gated projects have none, so their media stays behind the password, and Overview is just the cue for the card's link to the page),
   "Work in progress" where there's no page yet), contact (`ContactOrbit`: the same clip on its
   still, played while the pointer is over the block) and footer. On every sheet page the page holds once its end is on
   screen and the whole footer (contact card included, where there is one) slides up into the room left for it (`SheetMain`:
@@ -115,7 +115,7 @@ and two password-gated case studies (Bima Saathi, BimaKavach Identity).
   the light tokens in globals.css and the `light:` variant then apply inside it.
   Each container also takes `media(id)` and gets a slide in `SLIDES`
   (`components/draft/MediaLightbox.tsx`): clicking one opens a lightbox carousel of
-  only the media, at that one.
+  only the media, at that one (`components/MediaCarousel.tsx`, shared with home's Overview).
 - Theme: auto by default (`DEFAULT_MODE` in `lib/theme-script.ts`): light from local sunrise to
   sunset, dark otherwise, the times worked out by `sunTimes` from the browser's time zone (a table
   of rough coordinates for common zones, else the region and standard offset) and the solar
