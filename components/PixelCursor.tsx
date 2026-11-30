@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useTheme } from "@/lib/theme";
+import { usePathname } from "next/navigation";
+import { getCursorConfig, setCursorPath, useCursorConfig } from "@/lib/cursor-config";
+import DitherTrail from "./DitherTrail";
 
 /*
  * The site's pointer on wide screens with a mouse (1024px and up, hover + fine pointer):
@@ -12,14 +16,16 @@ import { useEffect, useRef, useState } from "react";
  * pen hovering on a desktop moves the square too (the system cursor is hidden for it as
  * well). The square hides when the pointer leaves the window or goes into an iframe (Play's
  * embeds). `data-pixel-cursor` on <html> is what hides the system cursor (the rule rides
- * with the component, below), so it's back the moment this unmounts.
+ * with the component, below), so it's back the moment this unmounts. A mouse also leaves a
+ * mono, dithered trail behind it (DitherTrail); none under reduced motion.
  */
 
 const QUERY = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
 /** High contrast or increased contrast: the system cursor, as the OS draws it. */
 const CONTRAST = ["(forced-colors: active)", "(prefers-contrast: more)"];
-/** The pointer's size. */
-const SIZE = 6;
+const REDUCED = "(prefers-reduced-motion: reduce)";
+/* The square's size (and the trail's settings) come from lib/cursor-config: data/cursor.json,
+   or live from /internal-curser-control. */
 
 /** Hides the system cursor while this runs; !important beats the cursor utilities; text fields keep their caret. */
 const HIDE =
@@ -28,13 +34,23 @@ const HIDE =
 
 export default function PixelCursor() {
   const [on, setOn] = useState(false);
+  const [still, setStill] = useState(true);
   const dot = useRef<HTMLDivElement>(null);
+  const light = useTheme() === "light";
+  const config = useCursorConfig();
+  const pathname = usePathname() ?? "/";
+  // Pages can have their own preset (data/cursor.json's "pages").
+  useEffect(() => setCursorPath(pathname), [pathname]);
 
   useEffect(() => {
     const mq = window.matchMedia(QUERY);
     const contrast = CONTRAST.map((q) => window.matchMedia(q));
-    const all = [mq, ...contrast];
-    const sync = () => setOn(mq.matches && !contrast.some((q) => q.matches));
+    const reduced = window.matchMedia(REDUCED);
+    const all = [mq, reduced, ...contrast];
+    const sync = () => {
+      setOn(mq.matches && !contrast.some((q) => q.matches));
+      setStill(reduced.matches);
+    };
     sync();
     for (const q of all) q.addEventListener("change", sync);
     return () => {
@@ -53,7 +69,8 @@ export default function PixelCursor() {
     };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
-      if (el) el.style.transform = `translate3d(${e.clientX - SIZE / 2}px, ${e.clientY - SIZE / 2}px, 0)`;
+      const size = getCursorConfig().size;
+      if (el) el.style.transform = `translate3d(${e.clientX - size / 2}px, ${e.clientY - size / 2}px, 0)`;
       show(true);
     };
     // Hidden when the pointer leaves the page, or goes over an iframe (which takes its events
@@ -81,11 +98,13 @@ export default function PixelCursor() {
   return (
     <>
       <style>{HIDE}</style>
+      {/* The ink colour: --color-ink in each theme. */}
+      {!still && config.trail && <DitherTrail color={light ? "rgb(20, 18, 16)" : "rgb(255, 255, 255)"} />}
       <div
         ref={dot}
         aria-hidden
         className="pointer-events-none fixed left-0 top-0 z-[9999] bg-ink opacity-0 ring-1 ring-bg"
-        style={{ width: SIZE, height: SIZE }}
+        style={{ width: config.size, height: config.size }}
       />
     </>
   );

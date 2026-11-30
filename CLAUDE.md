@@ -171,6 +171,15 @@ and two password-gated case studies (Bima Saathi, BimaKavach Identity).
   their caret) and a 6px square pixel (`bg-ink`, a 1px `ring-bg` so it shows on surfaces of its own
   colour) stands in for it; a hovering pen moves it too. Narrower screens, touch, forced colours and
   `prefers-contrast: more` keep the system cursor; the square hides over iframes and outside the window.
+  A mouse leaves a mono trail (`components/DitherTrail.tsx`, after ashlendesign.vercel.app's): square stamps on a 2px
+  grid tapering from the square's 6px over 320ms, faded by a 4×4 Bayer dither in the ink colour; a 2D canvas that
+  only touches the trail's box, capped, idle when still; none under reduced motion.
+  Sizes and timing live in `data/cursor.json` (`lib/cursor-config.ts`): named presets, the site's default one, and
+  pages given their own (`pages`, route → preset). Tuned in the dev tools (`components/dev/`, dev server only, mounted
+  in the root layout behind NODE_ENV): a round button bottom right (across from Next's indicator) whose menu rises
+  from it; its one option, Cursor trail, opens a drawer (`CursorPanel`): live sliders for this tab, save/try/delete
+  presets, pick the default, assign pages, and "Push to prod", which writes the file through `/api/cursor-config`
+  (dev only); it goes live with the next commit and push. `/internal-curser-control` is the same panel as a page.
 - Availability/online-status logic is isolated in `lib/availability.ts`
   (`getAvailability()` is the seam for swapping the static schedule for a
   real data source later).

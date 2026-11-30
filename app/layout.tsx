@@ -5,6 +5,7 @@ import ClickSFX from "@/components/ClickSFX";
 import Dock from "@/components/Dock";
 import PageCurtain from "@/components/PageCurtain";
 import PixelCursor from "@/components/PixelCursor";
+import DevTools from "@/components/dev/DevTools";
 import PageRevealSFX from "@/components/PageRevealSFX";
 import { SfxProvider } from "@/lib/sfx";
 import MotionProvider from "@/components/MotionProvider";
@@ -43,6 +44,8 @@ export default function RootLayout({
             <Dock />
             <PageCurtain />
             <PixelCursor />
+            {/* Dev server only: the tools button bottom right (cursor trail drawer). */}
+            {process.env.NODE_ENV === "development" && <DevTools />}
             <SmoothScroll>{children}</SmoothScroll>
           </SfxProvider>
         </MotionProvider>

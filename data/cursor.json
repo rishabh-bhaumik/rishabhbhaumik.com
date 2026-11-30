@@ -1,0 +1,27 @@
+{
+  "default": "Big, Short & Slow",
+  "presets": {
+    "Saved": {
+      "size": 12,
+      "head": 12,
+      "life": 320,
+      "cell": 2,
+      "trail": true
+    },
+    "Reference (Ashlen)": {
+      "size": 16,
+      "head": 16,
+      "life": 400,
+      "cell": 2,
+      "trail": true
+    },
+    "Big, Short & Slow": {
+      "size": 2,
+      "head": 24,
+      "life": 540,
+      "cell": 2,
+      "trail": true
+    }
+  },
+  "pages": {}
+}
