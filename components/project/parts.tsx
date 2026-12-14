@@ -62,7 +62,7 @@ type Crumb = { readonly label: string; readonly href?: string };
 /** home // … // here: every step but the last is a link. */
 function Crumbs({ trail }: { trail: readonly Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="flex items-center gap-5 text-12 uppercase leading-none tracking-[0.01em] text-subtle">
+    <nav aria-label="Breadcrumb" className="flex items-center gap-5 text-[10px] sm:text-12 uppercase leading-none tracking-[0.01em] text-subtle">
       {trail.map((c, i) => (
         <span key={c.label} className="flex items-center gap-5">
           {i > 0 && <span aria-hidden className="text-faint/50">{"//"}</span>}
