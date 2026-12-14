@@ -22,14 +22,21 @@ import NextProject from "@/components/project/NextProject";
 const LOADERS = {
   saathi: () => import("@/components/saathi/SaathiContent"),
   identity: () => import("@/components/bk/IdentityContent"),
+  // The earlier horizontal version, kept at /bimakavach-identity2.
+  identityHorizontal: () => import("@/components/bk/IdentityHorizontal"),
 };
 const CONTENT = {
   saathi: dynamic(LOADERS.saathi),
   identity: dynamic(LOADERS.identity),
+  identityHorizontal: dynamic(LOADERS.identityHorizontal),
 };
 type GatedContent = keyof typeof CONTENT;
 /** Each study's slug in SELECTED_WORK, so the gate can offer the project after it. */
-const SLUG: Record<GatedContent, string> = { saathi: "bima-saathi", identity: "bimakavach-identity" };
+const SLUG: Record<GatedContent, string> = {
+  saathi: "bima-saathi",
+  identity: "bimakavach-identity",
+  identityHorizontal: "bimakavach-identity",
+};
 
 export default function PasswordGate({
   project,
@@ -40,7 +47,9 @@ export default function PasswordGate({
   password: string;
   content: GatedContent;
 }) {
-  const [authed, setAuthed] = useState(false);
+  // Open on the dev server, so a reload doesn't ask every time; the production build
+  // (NODE_ENV "production", inlined at build) always asks.
+  const [authed, setAuthed] = useState(process.env.NODE_ENV === "development");
 
   if (authed) {
     const Content = CONTENT[content];

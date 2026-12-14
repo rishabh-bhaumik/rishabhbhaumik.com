@@ -88,7 +88,12 @@ and two password-gated case studies (Bima Saathi, BimaKavach Identity).
 - `/bima-saathi` — password-gated; the gate and the case study (`components/saathi/SaathiContent.tsx`) both sit on
   the ruled sheet, built from `components/project/` like /netra. `/peetal` (unlisted) is the same, copy in
   `components/peetal/PeetalContent.tsx`. Next Project on each follows Selected Work's order.
-- `/bimakavach-identity` — password-gated, horizontal panel-snap-scroll case study (19 sections, then a last panel with Next Project and the footer). Both gates show Next Project and the footer under the password too
+- `/bimakavach-identity` — password-gated; once unlocked, `components/bk/IdentityContent.tsx` on the ruled sheet like /peetal and /netra
+  (its own `Sheet`, as the gate renders it bare): `ProjectHero` + facts marquee pinned, the billboard, then the product half
+  (2024 - 2025: journey, forms, checkout) and the brand half (2026: the ASCII video field in a frame, `IdentityDither`; the brief;
+  the Indian aesthetic; the ten-script typeface, `VariableType`), `NextProject` last. Copy and media are the horizontal version's,
+  which is kept at `/bimakavach-identity2` (same password, not indexed; `IdentityHorizontal`, a panel-snap horizontal scroll).
+  Both gates show Next Project and the footer under the password too
 
 ## Conventions
 

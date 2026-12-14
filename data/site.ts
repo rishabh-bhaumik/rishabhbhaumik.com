@@ -259,7 +259,7 @@ export const SELECTED_WORK: SelectedWork[] = [
     slug: "bimakavach-identity",
     heading: ["Giving Agentic Insurance a visual language"],
     body: "BimaKavach Identity WIP Body Copy. Feature 1 with Impact.",
-    year: "2025",
+    year: "2026",
     kind: "brand identity",
     href: "/bimakavach-identity",
     media: "/media/work/bimakavach.branding.webp",

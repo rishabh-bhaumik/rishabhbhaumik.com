@@ -49,7 +49,11 @@ const ROLL = {
   exit: (d: number) => ({ y: d > 0 ? "-100%" : "100%" }),
 };
 
-export default function PivotTimeline({ steps }: { steps: PivotStep[] }) {
+/**
+ * `minimal` (the Identity case study only; /draft keeps the full card): the phone alone,
+ * centred, with just the date and Back / Next over it; no copy, no ruler.
+ */
+export default function PivotTimeline({ steps, minimal = false }: { steps: PivotStep[]; minimal?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   /** 1 walking forward, -1 back: which way the date rolls. */
@@ -77,6 +81,104 @@ export default function PivotTimeline({ steps }: { steps: PivotStep[] }) {
   const step = steps[active];
   const last = active === steps.length - 1;
 
+  /** The phone's screen (the homepage of the step) and its frame, filling the phone's box. */
+  const phone = (
+    <>
+      {/* Screen, sitting under the frame's transparent cutout (measured from the PNG). */}
+      <div className="absolute left-[8.47%] top-[4.3%] h-[91.36%] w-[83.05%] overflow-hidden rounded-[13%/6.2%] bg-white">
+        <AnimatePresence initial={false}>
+          {step.screen && (
+            <m.div
+              key={step.date}
+              className="absolute inset-0"
+              style={{ backgroundColor: step.screen.bg }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.4, ease: EASE }}
+            >
+              <Image
+                src={step.screen.src}
+                alt={step.screen.alt}
+                width={step.screen.width}
+                height={step.screen.height}
+                sizes="(min-width: 1024px) 380px, 300px"
+                className="absolute inset-x-0 top-[5.5%] h-auto w-full"
+              />
+            </m.div>
+          )}
+        </AnimatePresence>
+      </div>
+      <Image
+        src="/media/iphone-15-pro.png"
+        alt=""
+        fill
+        sizes="(min-width: 1024px) 420px, 360px"
+        className="pointer-events-none select-none"
+      />
+    </>
+  );
+
+  /** The date (an odometer) and the step controls. */
+  const controls = (back: string) => (
+    <div className="flex items-baseline justify-between text-12 text-faint">
+      {/* An odometer: the dates stacked in a one-line slot. Going forward this one
+          rises out of the top as the next comes up from below; back, the reverse. */}
+      <span className="relative inline-grid overflow-hidden tabular-nums">
+        <AnimatePresence initial={false} custom={dir}>
+          <m.span
+            key={step.date}
+            custom={dir}
+            variants={ROLL}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: 0.45, ease: EASE }}
+            className="[grid-area:1/1]"
+          >
+            {step.date}
+          </m.span>
+        </AnimatePresence>
+      </span>
+      {/* The back control joins after the first step; the last step restarts. */}
+      <div className="flex items-baseline gap-4">
+        {active > 0 && (
+          <button type="button" onClick={() => go(active - 1)} className="text-12 text-faint transition-colors hover:text-ink">
+            {back}
+          </button>
+        )}
+        <button
+          type="button"
+          onClick={() => go(last ? 0 : active + 1)}
+          className="text-12 text-faint transition-colors hover:text-ink"
+        >
+          {last ? "Restart" : "Next"}
+        </button>
+      </div>
+    </div>
+  );
+
+  if (minimal)
+    return (
+      <div ref={ref} className="relative" style={{ height: `${steps.length * 100}svh` }}>
+        <div className="sticky top-[61px] flex h-[calc(100svh-61px)] items-center">
+          <div
+            className={`${CARD} mx-auto flex w-full flex-col max-lg:h-[calc(100svh-6rem)] lg:aspect-[1000/548]`}
+            style={{ maxWidth: "calc((100svh - 61px - 3rem) * 1000 / 548)" }}
+          >
+            <div className="px-6 pt-6">{controls("Back")}</div>
+            {/* The phone, centred and cropped at the card's foot. */}
+            {/* Sized by the box's height (cropped at the foot), capped so it's never wider than 80% of it. */}
+            <div className="relative min-h-0 flex-1 overflow-clip [container-type:size]">
+              <div className="absolute left-1/2 top-6 aspect-[2360/4652] h-[min(140cqh,158cqw)] -translate-x-1/2">
+                {phone}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+
   return (
     <div ref={ref} className="relative" style={{ height: `${steps.length * 100}svh` }}>
       <div className="sticky top-[61px] flex h-[calc(100svh-61px)] items-center">
@@ -90,38 +192,7 @@ export default function PivotTimeline({ steps }: { steps: PivotStep[] }) {
               where the copy leaves under 96px it steps aside rather than show a sliver of bezel. */}
           <div className="relative overflow-clip [container-type:size]">
             <div className="absolute left-1/2 top-6 aspect-[2360/4652] w-[min(72%,360px)] -translate-x-1/2 lg:left-[9%] lg:w-[73%] lg:translate-x-0 [@container(max-height:96px)]:hidden">
-              {/* Screen, sitting under the frame's transparent cutout (measured from the PNG). */}
-              <div className="absolute left-[8.47%] top-[4.3%] h-[91.36%] w-[83.05%] overflow-hidden rounded-[13%/6.2%] bg-white">
-                <AnimatePresence initial={false}>
-                  {step.screen && (
-                    <m.div
-                      key={step.date}
-                      className="absolute inset-0"
-                      style={{ backgroundColor: step.screen.bg }}
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      exit={{ opacity: 0 }}
-                      transition={{ duration: 0.4, ease: EASE }}
-                    >
-                      <Image
-                        src={step.screen.src}
-                        alt={step.screen.alt}
-                        width={step.screen.width}
-                        height={step.screen.height}
-                        sizes="(min-width: 1024px) 380px, 300px"
-                        className="absolute inset-x-0 top-[5.5%] h-auto w-full"
-                      />
-                    </m.div>
-                  )}
-                </AnimatePresence>
-              </div>
-              <Image
-                src="/media/iphone-15-pro.png"
-                alt=""
-                fill
-                sizes="(min-width: 1024px) 420px, 360px"
-                className="pointer-events-none select-none"
-              />
+              {phone}
             </div>
           </div>
 
@@ -129,45 +200,7 @@ export default function PivotTimeline({ steps }: { steps: PivotStep[] }) {
               this column (cqw: 624 units wide in Figma), capped at Figma's px, so the
               pinned card never overflows on shorter screens. */}
           <div className="@container flex flex-col gap-6 px-6 pb-6 pt-8 lg:gap-0 lg:pb-[6.5%] lg:pl-[6%] lg:pr-[8.75%] lg:pt-[16%] [@container_pivot-card_(max-height:560px)]:gap-4 [@container_pivot-card_(max-height:560px)]:pt-6">
-            <div className="flex items-baseline justify-between text-12 text-faint">
-              {/* An odometer: the dates stacked in a one-line slot. Going forward this one
-                  rises out of the top as the next comes up from below; back, the reverse. */}
-              <span className="relative inline-grid overflow-hidden tabular-nums">
-                <AnimatePresence initial={false} custom={dir}>
-                  <m.span
-                    key={step.date}
-                    custom={dir}
-                    variants={ROLL}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={{ duration: 0.45, ease: EASE }}
-                    className="[grid-area:1/1]"
-                  >
-                    {step.date}
-                  </m.span>
-                </AnimatePresence>
-              </span>
-              {/* Previous joins after the first step; the last step restarts. */}
-              <div className="flex items-baseline gap-4">
-                {active > 0 && (
-                  <button
-                    type="button"
-                    onClick={() => go(active - 1)}
-                    className="text-12 text-faint transition-colors hover:text-ink"
-                  >
-                    Previous
-                  </button>
-                )}
-                <button
-                  type="button"
-                  onClick={() => go(last ? 0 : active + 1)}
-                  className="text-12 text-faint transition-colors hover:text-ink"
-                >
-                  {last ? "Restart" : "Next"}
-                </button>
-              </div>
-            </div>
+            {controls("Previous")}
 
             <div className="lg:mt-[min(32px,5.128cqw)] lg:flex-1" aria-live="polite">
               <AnimatePresence mode="wait" initial={false}>

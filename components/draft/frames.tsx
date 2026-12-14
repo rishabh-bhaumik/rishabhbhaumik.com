@@ -46,11 +46,20 @@ export function BrandingFrame({ className = "" }: { className?: string }) {
  * 006's phone on white, its foot shaded. On the page: 810px tall (up to 1400 wide), the
  * phone 720px tall. `fluid` (the lightbox): a 1400:810 frame, the phone scaling with it.
  */
-export function QuotePhoneFrame({ fluid = false, className = "" }: { fluid?: boolean; className?: string }) {
+export function QuotePhoneFrame({
+  fluid = false,
+  className = "",
+  lightbox = true,
+}: {
+  fluid?: boolean;
+  className?: string;
+  /** Opens /draft's lightbox; off where there's none (the Identity page). */
+  lightbox?: boolean;
+}) {
   return (
     <div
       {...LIGHT}
-      {...media("quote")}
+      {...(lightbox ? media("quote") : {})}
       className={`relative flex w-full flex-col items-center justify-end overflow-hidden bg-white ${
         fluid ? "aspect-[1400/810]" : "h-[810px]"
       } ${className}`}

@@ -15,14 +15,14 @@ import { useEffect, useRef } from "react";
  * - 1-4px points in a 1920 frame (the hero shows it ~1200 wide): 1-2 CSS px here.
  * - Peaks of 55-95% white on near-black.
  */
-const FPS = 12;
-const EXPAND = 0.084; // per second, of a star's distance from the centre
-const AREA_PER_STAR = 10_000; // CSS px²
+export const FPS = 12;
+export const EXPAND = 0.084; // per second, of a star's distance from the centre
+export const AREA_PER_STAR = 10_000; // CSS px²
 const LIFE_MEDIAN = 1.75; // s
-const BIRTH = 0.56; // of peak, on its first frame
-const DEATH = 0.76; // of peak, on its last
-const TWINKLE = 0.33;
-const PEAK: [number, number] = [0.55, 0.95];
+export const BIRTH = 0.56; // of peak, on its first frame
+export const DEATH = 0.76; // of peak, on its last
+export const TWINKLE = 0.33;
+export const PEAK: [number, number] = [0.55, 0.95];
 /**
  * Around the page curtain (components/PageCurtain), an exact mirror, centred on the
  * moment the curtain covers the screen:
@@ -61,7 +61,7 @@ type Star = {
 const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const clamp01 = (p: number) => Math.min(1, Math.max(0, p));
 /** Lifetimes skew long (lognormal): median 1.75s, the middle half 1.1-3.6s. */
-const lifetime = () => {
+export const lifetime = () => {
   const n = Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random());
   return Math.min(5.5, Math.max(0.6, LIFE_MEDIAN * Math.exp(0.6 * n)));
 };

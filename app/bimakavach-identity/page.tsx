@@ -5,7 +5,7 @@ import { SITE } from "@/data/site";
 export const metadata: Metadata = {
   title: `BimaKavach Identity - ${SITE.name}`,
   description:
-    "Pivoting the perception of BimaKavach into an intelligence company rooted in India's rich history of ornamentation, beauty and aesthetic identity.",
+    "A self-serve insurance broker needs a brand people trust at checkout. BimaKavach has built one from India's own history of ornamentation, beauty and aesthetic identity.",
   robots: { index: false }, // gated case study
 };
 

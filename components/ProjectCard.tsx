@@ -2,11 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { useRef, useState } from "react";
 import { m } from "framer-motion";
 import type { Project } from "@/data/site";
 import { revealMedia, EASE } from "@/lib/motion";
 import { useGrowFrame } from "./project/GrowMedia";
+
+/** BimaNetra's card: the same live NetraBot as on home's card (client only). */
+const NetraCardBot = dynamic(() => import("./home/NetraCardBot"), { ssr: false });
 
 const MotionLink = m.create(Link);
 
@@ -95,6 +99,8 @@ function CardMedia({
         sizes={sizes}
       />
     </m.div>
+  ) : project.slug === "bima-netra" ? (
+    <NetraCardBot />
   ) : (
     <Image
       src="/media/bimakavach-mark.svg"
