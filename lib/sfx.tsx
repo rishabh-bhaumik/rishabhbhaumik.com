@@ -62,7 +62,8 @@ function load(src: string): Promise<AudioBuffer | null> {
 }
 
 export function SfxProvider({ children }: { children: ReactNode }) {
-  const [muted, setMuted] = useState(false);
+  // Sound effects start muted for now (temporarily, 16 Dec 2026); the dock switches them on.
+  const [muted, setMuted] = useState(true);
   const silent = useSilentRoute();
 
   // On the first gesture, start the audio context and decode the common sounds while idle.

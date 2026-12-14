@@ -128,6 +128,9 @@ export function setBgm(next: boolean) {
   else stop();
 }
 
+/** Music on by default for visits landing on home. Off for now (temporarily, 16 Dec 2026). */
+const MUSIC_ON_LANDING = false;
+
 /**
  * Called with the page a visit lands on (only the first call counts). On home, the
  * music is on unless the visitor turned it off before, and it tries to start right
@@ -137,7 +140,7 @@ export function setBgm(next: boolean) {
 export function armOnLanding(pathname: string) {
   if (decided) return;
   decided = true;
-  if (pathname !== "/") return;
+  if (!MUSIC_ON_LANDING || pathname !== "/") return;
   try {
     if (localStorage.getItem(KEY) === "off") return;
   } catch {
