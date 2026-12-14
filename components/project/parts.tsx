@@ -29,7 +29,7 @@ export function Tags({
       {items.map((t) => (
         <li
           key={t}
-          className="rounded-[24px] border border-rule bg-surface px-3 py-2.5 text-12 lowercase leading-none text-faint"
+          className="rounded-[24px] border border-rule bg-surface px-2 py-1.5 text-[10px] lowercase leading-none text-faint sm:px-3 sm:py-2.5 sm:text-12"
         >
           {t}
         </li>
@@ -106,7 +106,7 @@ function Opening({
   const at = (i: number) => ({ "--i": i }) as React.CSSProperties;
   return (
     <section className="flex flex-col items-end px-4 pb-20 sm:px-6 pt-[var(--sheet-top-phone)] sm:pt-[var(--sheet-top)]">
-      <div style={at(0)} className="rise-text flex min-h-14 w-full flex-wrap items-center justify-between gap-x-4">
+      <div style={at(0)} className="rise-text flex min-h-14 w-full flex-wrap items-center justify-between gap-x-4 gap-y-3 pb-4 sm:gap-y-0 sm:pb-0">
         <Crumbs trail={trail} />
         {tags && <Tags items={tags} className="-mx-3" />}
       </div>
