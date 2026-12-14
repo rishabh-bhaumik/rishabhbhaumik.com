@@ -292,6 +292,47 @@ export default function IdentityContent() {
             </div>
           </ProjectSection>
 
+          <ProjectSection id="result" tag="the result" heading="What changed after July">
+            <Prose>
+              <p>
+                The new brand went live with the website on 13 July 2026. The figures below are my own estimates, put
+                together after the fact, and they count only policies bought fully online, with no person involved in the
+                sale.
+              </p>
+            </Prose>
+            {/* The figures, laid out as /draft's stats (Figma's numbers row). */}
+            <div className="px-6">
+              <dl className="mt-2 grid w-full grid-cols-2 gap-x-6 gap-y-6 border-t-[0.5px] border-ink/10 pt-6 sm:flex sm:flex-wrap sm:gap-x-10">
+                {[
+                  { value: "8 Weeks", label: ["From Brief and Kickoff", "To Initial Launch"] },
+                  { value: "~12", label: ["Policies Sold With No Person Involved", "Up From None"] },
+                  { value: "~₹15 Lakh", label: ["Premiums Sold Online", "Since Website Relaunch"] },
+                ].map((s) => (
+                  <div key={s.value} className="flex flex-col gap-2 sm:flex-1">
+                    <dd className="text-[32px] leading-none tracking-[-0.02em] text-ink tabular-nums">{s.value}</dd>
+                    <dt className="text-12 leading-[1.4] text-muted sm:whitespace-nowrap">
+                      {s.label[0]}
+                      <br />
+                      {s.label[1]}
+                    </dt>
+                  </div>
+                ))}
+              </dl>
+            </div>
+            <Prose>
+              <p>
+                Online checkout had been live for about a year before the rebrand, and in that year no liability policy was bought fully online. Between the two periods the brand changed, along with a few
+                small fixes to checkout, so I say these sales came alongside the rebrand.
+              </p>
+              <p>
+                The old identity was made for leads and phone calls. Checkout and the digital journey became the main
+                path, and the brand had to earn a business&apos;s trust all the way to payment. The product won small and
+                medium businesses by solving their problems. The brand widened the market to businesses that are drawn to
+                good design and to Indian aesthetics, and it helped win them and keep them.
+              </p>
+            </Prose>
+          </ProjectSection>
+
           <div className="pt-20">
             <NextProject after="bimakavach-identity" />
           </div>
