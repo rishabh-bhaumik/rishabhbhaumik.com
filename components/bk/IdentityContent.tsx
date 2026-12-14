@@ -301,7 +301,7 @@ export default function IdentityContent() {
               </p>
             </Prose>
             {/* The figures, laid out as /draft's stats (Figma's numbers row). */}
-            <div className="px-6">
+            <div className="px-6 pb-10 sm:pb-16">
               <dl className="mt-2 grid w-full grid-cols-2 gap-x-6 gap-y-6 border-t-[0.5px] border-ink/10 pt-6 sm:flex sm:flex-wrap sm:gap-x-10">
                 {[
                   { value: "8 Weeks", label: ["From Brief and Kickoff", "To Initial Launch"] },
@@ -319,7 +319,8 @@ export default function IdentityContent() {
                 ))}
               </dl>
             </div>
-            <Prose>
+            {/* Set to the right of the sheet, under the figures. */}
+            <Prose className="sm:ml-auto">
               <p>
                 Online checkout had been live for about a year before the rebrand, and in that year no liability policy was bought fully online. Between the two periods the brand changed, along with a few
                 small fixes to checkout, so I say these sales came alongside the rebrand.

@@ -179,8 +179,8 @@ export function ProjectSection({
 }
 
 /** Paragraphs (or a subheading among them) in the reading column. */
-export function Prose({ children }: { children: React.ReactNode }) {
-  return <div className={`flex flex-col gap-4 ${COLUMN} ${BODY}`}>{children}</div>;
+export function Prose({ children, className = "" }: { children: React.ReactNode; className?: string }) {
+  return <div className={`flex flex-col gap-4 ${COLUMN} ${BODY} ${className}`}>{children}</div>;
 }
 
 /** A subheading inside Prose. */

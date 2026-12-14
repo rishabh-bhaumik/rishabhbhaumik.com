@@ -27,7 +27,7 @@ export default function NextProject({ after }: { after: string }) {
       onPointerLeave={() => setActive(false)}
       onFocus={() => setActive(true)}
       onBlur={() => setActive(false)}
-      className="group relative isolate flex flex-col overflow-hidden px-4 pb-[152px] pt-16 sm:px-6"
+      className="group relative isolate flex flex-col overflow-hidden border-t border-rule px-4 pb-[152px] pt-16 sm:px-6"
     >
       {/* The clip sits at the top, as wide as the sheet; the banner shows its upper part,
           down to the planet's middle. On narrow screens it grows to cover the banner,
